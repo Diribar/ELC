@@ -1,0 +1,52 @@
+#cuerpo {
+	/* General */
+	flex-direction: column; justify-content: center; align-items: center;
+	margin: 0; width: 100%; max-height: calc(100% - var(--altoFooter));
+
+	/* General del formulario */
+	#dataEntry {
+		display: flex; flex-direction: column; align-items: center;
+		max-height: 95%; padding: 20px;
+		background: var(--usuarios); border-radius: 10px;
+		/* overflow: auto; */
+
+		/* Título principal */
+		#tituloPrincipal, h1 {align-self: center !important; text-align: center;}
+		h1 {margin: 0; margin-bottom: 10px; font-size: 1.5em; color: var(--amarillo-claro);}
+
+		/* Input del formulario */
+		label {cursor: pointer;}
+		.inputError {
+			margin-top: 20px; margin-inline: 10px;
+			.input {
+				width: 200px; height: 27px; padding: 3px 10px;
+				border: none; border-radius: 15px;
+				cursor: pointer; text-align: center;
+			}
+		}
+		.labelInput {
+			/* margin-top: 20px; margin-inline: 10px; */
+			/* justify-content: space-between;  align-items: center; */
+			/* & > label {margin-right: 30px; text-align: left;} */
+		}
+
+		/* Credenciales inválidas*/
+		#credenciales.errores .mensajeError {
+			position: static; translate: none;
+			margin: 10px auto 20px; text-align: center; width: 200px;
+			white-space: pre-line; /* esto convierte el \n en salto de línea */
+			&::before {content: none;}
+			&:not(:empty) {display: block;}
+		}
+
+		/* Iconos */
+		#sectorIconos {margin-block: 15px 5px;}
+	}
+}
+
+/* Acostado */
+@media (orientation: landscape) and (height <= 600px) {
+	#cuerpo #dataEntry {max-height: 100%;}
+	#dataEntry form .iconos {margin: 0 auto;}
+	#dataEntry form h1 {margin: 0;}
+}

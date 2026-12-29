@@ -1,0 +1,32 @@
+#cuerpo form:has(#informacion) {
+	/* General */
+	padding: 30px 0;
+
+	/* Información */
+	#informacion {
+		display: flex; flex-direction: column; margin-bottom: 20px;
+		.filas {
+			display: flex; flex-direction: row; justify-content: space-evenly;
+			margin-inline: 40px; gap: 40px;
+			.inputError {
+				.input {
+					width: 170px;
+					&:not(#paisNacim_id) {text-align: center;}
+					&#paisNacim_id {text-align: left; text-align-last: center;}
+				}
+				.ayudaMensForm {
+					top: auto; bottom: -5px; translate: 0 100%; right: -50px;
+					&::before {
+						border-color: transparent transparent var(--gris-mas-oscuro) transparent;
+						top: 0; translate: 0 -100%; left: auto; right: 52px; transform: none;
+					}
+				}
+				.mensajeError {max-width: 200px;}
+			}
+		}
+
+		/* Oculta los errores cuando se muestran las ayudas */
+		 .filas .inputError:not(:has(.ayuda .ocultar)) > .inputError .errores {display: none;}
+	}
+}
+

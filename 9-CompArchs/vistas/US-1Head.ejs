@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="/formsPropio/0-Compartido/Main/MN-Iconos.css">
+<link rel="stylesheet" href="/formsComp/US-Usuarios.css">
+<script src="/jsComp/US-UsuariosComp.js"></script>
+
+<% if (["altaMail", "olvidoContr"].includes(codigo)) { %>
+	<link rel="stylesheet" href="/formsComp/US1-AM_OC.css">
+	<% if (codigo == "olvidoContr") { %><link rel="stylesheet" href="/formsComp/US9-DatosPerennes.css"><% } %>
+	<script src="/jsComp/US-1AM_OC.js"></script>
+
+<% } else if (codigo == "editables") { %>
+	<link rel="stylesheet" href="/formsComp/US2-Editables.css">
+	<script src="/jsComp/US-2Editables.js"></script>
+
+<% } else if (codigo == "perennes") { %>
+	<link rel="stylesheet" href="/formsComp/US3-Perennes.css">
+	<link rel="stylesheet" href="/formsComp/US9-DatosPerennes.css">
+	<script src="/jsComp/US-3Perennes.js"></script>
+
+<% } else if (codigo == "login") { %>
+	<link rel="stylesheet" href="/formsComp/US8-Login.css">
+	<script src="/jsComp/US-Login.js"></script>
+	<script src="/jsComp/US-OjitoContrasena.js"></script>
+<% } %>

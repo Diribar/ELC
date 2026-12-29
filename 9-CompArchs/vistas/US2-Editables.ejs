@@ -1,0 +1,59 @@
+<h1><%= titulo %></h1>
+<% const {apodo, genero_id, pais_id} = dataEntry %>
+
+<!--Apodo-->
+<div class="inputError">
+	<input id="apodo" type="text" class="input" name="apodo" placeholder="Nombre o apodo" value="<%= apodo %>" autofocus>
+	<%- include("MN-Errores", {nombre: "apodo", ocultarOK: true}) %>
+</div>
+
+<!--Sexo-->
+<div class="inputError">
+	<select id="genero_id" name="genero_id" class="input" required>
+		<option value="" <% if (!genero_id) { %>selected<% } %>>Varón o Mujer</option>
+		<% for (const genero of generos.filter(n => ["M", "F"].includes(n.id))) { %>
+			<option value="<%= genero.id %>" <% if (genero.id == genero_id) {%>selected<% } %>><%= genero.pers %></option>
+		<% } %>
+	</select>
+	<%- include("MN-Errores", {nombre: "genero_id", ocultarOK: true}) %>
+</div>
+
+<!--Pais de residencia-->
+<div class="inputError">
+	<select id="pais" name="pais_id" class="input" required>
+		<option value="" <% if (!pais_id) {%>selected <%}%>>País de residencia</option>
+		<optgroup label="Países de habla hispana">
+			<% for (const pais of hablaHispana) { %>
+				<option value="<%= pais.id %>" <% if (pais_id == pais.id) { %>selected <% } %>>
+					<%= pais.nombre %>
+				</option>
+			<% } %>
+		</optgroup>
+		<optgroup label="Países de habla no hispana">
+			<% for (const pais of hablaNoHispana) { %>
+				<option value="<%= pais.id %>" <% if (pais_id == pais.id) { %>selected <% } %>>
+					<%= pais.nombre %>
+				</option>
+			<% } %>
+		</optgroup>
+	</select>
+	<%- include("MN-Errores", {nombre: "pais_id", ocultarOK: true}) %>
+</div>
+
+<!--Imagen de perfil-->
+<div id="contenedorImagen" class="inputError flexCol">
+	<!-- Imagen estándar + Texto -->
+	<label id="imgEstandar" for="inputImagen" class="labelImg">
+		<img src="<%= avatar %>">
+		<div class="absoluteCentro">Tu imagen<br>(opcional)</div>
+	</label>
+
+	<!-- Imagen nueva -->
+	<label id="preview" for="inputImagen" class="labelImg">
+		<img>
+	</label>
+	<input id="inputImagen" name="avatar" type="file" accept="image/*" class="input ocultar">
+
+	<!-- Errores -->
+	<%- include("MN-Errores", {nombre: "avatar", ocultarOK: true}) %>
+</div>

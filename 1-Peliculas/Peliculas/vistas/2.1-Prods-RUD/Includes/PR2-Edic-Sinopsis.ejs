@@ -1,0 +1,8 @@
+<div id="sinopsis" class="labelInput inputError">
+	<!-- Aviso de cambio en el data-entry -->
+	<i class="<%= iconos.faSolid %> <%= iconos.edicionCambiada %> ocultar"></i>
+
+	<textarea name="sinopsis" class="input" placeholder="Ingresá acá la sinopsis"><%= registro.sinopsis %></textarea>
+
+	<%- include("MN-Errores", {nombre: "sinopsis", ocultarOK: true}) %>
+</div>

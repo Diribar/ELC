@@ -1,0 +1,51 @@
+<h1><%= titulo %></h1>
+<!-- Datos -->
+<section id="datos">
+	<% for (const campo of campos) { %>
+		<% const nombre = campo.name %>
+		<div class="labelInput flexRow">
+			<div class="inputError">
+				<!-- Input -->
+				<input class="input"
+					value="<%= dataEntry && dataEntry[nombre] %>"
+					type="<%= campo.type %>"
+					name="<%= nombre %>"
+					placeholder="<%= campo.placeholder %>"
+					<% if (dataEntry && dataEntry[nombre]) { %>autocomplete='new-password'<% } %>
+					<% if (nombre == "contrasena" && dataEntry && dataEntry.email) { %>autofocus<% } %>
+				>
+				<% if (nombre == "contrasena") { %>
+					<!-- Ojito contraseña -->
+					<i id="eye" class="<%= iconos.faSolid %> fa-eye-slash"></i>
+				<% } %>
+				<!-- Error/OK -->
+				<%- include("MN-Errores", {nombre, ocultarOK: true}) %>
+			</div>
+		</div>
+	<% } %>
+</section>
+
+<!--Credenciales Inválidas-->
+<%- include("US-CredencsInvs") %>
+
+<!--Iconos-->
+<section id="sectorIconos">
+	<div class="iconos">
+		<!-- Salir -->
+		<a href="<%= urlSalir %>" tabindex="-1">
+			<i class="<%= iconos.faSolid %> <%= iconos.izquierda %>" title="Salir"></i>
+		</a>
+		<!-- Submit -->
+		<button type="submit" autofocus>
+			<i class="<%= iconos.faSolid %> <%= iconos.check %>" title="Login"></i>
+		</button>
+	</div>
+	<div id="redirige" class="iconos">
+		<a href="/usuarios/alta-mail" id="altaMail" tabindex="-1">
+			<i class="<%= iconos.faSolid %> <%= iconos.altaUser %> verde" title="Crear un usuario"></i>
+		</a>
+		<a href="/usuarios/olvido-contrasena" id="olvidoContr" tabindex="-1">
+			<i class="<%= iconos.faSolid %> fa-key rojo" title="Olvidé mi contraseña"></i>
+		</a>
+	</div>
+</section>

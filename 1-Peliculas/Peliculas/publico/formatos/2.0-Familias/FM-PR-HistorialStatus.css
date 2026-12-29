@@ -1,0 +1,64 @@
+/* Datos Largos */
+#datos #datosLargos #recuadroDL {
+	#contenido, #informacion, #historial, .titulos {background-color: inherit;}
+	#contenido #informacion {
+		max-width: 600px; max-height: 250px;
+		@media (orientation: portrait) {flex-direction: column;}
+		#historial {
+			overflow-y: auto; position: relative;
+			.titulos {display: flex; flex-direction: row; align-items: center; gap: 5px;}
+			form {
+				&#alineadoConEntidad {margin: 2px 0 20px;}
+				button[type="submit"] {
+					background-color: var(--gris-oscuro); color: snow; border: 2px solid var(--gris-mas-oscuro);
+					cursor: pointer;
+					&:hover {scale: 1.05}
+					h3 {margin-right: 3px; margin-bottom: 0;}
+				}
+			}
+
+			&#alineadoConHistorial titulos {position: sticky; top: 0;}
+
+			button {
+				border-radius: 8px; padding: 3px 6px; white-space: nowrap;
+				font-weight: bold;
+
+				&[type="button"] {
+					&.creado, &.creadoAprob, &.recuperar, &.aprobado {border: 1px var(--verde-oscuro) solid;}
+					&.inactivar, &.inactivo {border: 1px var(--rojo-oscuro) solid;}
+					&.creado, &.creadoAprob, &.recuperar {background: var(--verde-claro); color: var(--verde-oscuro);}
+					&.inactivar {background: var(--rojo-claro); color: var(--rojo-oscuro);}
+					&.aprobado, &.inactivo {color: snow; }
+					&.aprobado {background: var(--verde-oscuro);}
+					&.inactivo {background: var(--rojo-oscuro); opacity: unset !important;}
+				}
+			}
+
+			table {
+				border-spacing: 0;
+				margin-top: 3px;
+				tr td {
+					padding: 3px 3px;
+					vertical-align: middle;
+					&.fechaComentario {
+						min-width: 65px; line-height: 1.1;
+						.comentario {margin-left: 3px; font-style: italic;}
+					}
+				}
+			}
+
+		}
+		#comentario {
+			@media (orientation: landscape) {margin-left: 15px; width: 250px;}
+			@media (orientation: portrait) {width: 100%;}
+		}
+	}
+}
+
+@media (orientation: portrait) {
+	#recuadroDL #contenido {
+		margin: 0 30px;
+		#informacion {margin-top: 20px;}
+		#sectorIconos {margin-bottom: 20px !important; margin-inline: 0 !important;}
+	}
+}

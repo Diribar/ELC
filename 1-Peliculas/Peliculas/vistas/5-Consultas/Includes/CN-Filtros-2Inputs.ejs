@@ -1,0 +1,49 @@
+<% const {filtros} = configsCons %>
+<!-- Campos -->
+<div id="configFiltros" class="flexCol sectorConDesplV">
+	<nav class="startUp flexCol ocultar">
+		<!-- PRESENCIA ESTABLE -->
+		<%- include('CN-Filtros-Select', {campo: configsCons.filtros.tiposLink}) %>
+		<%- include('CN-Filtros-Select', {campo: filtros.idiomas, eventual: true}) %>
+		<%- include('CN-Filtros-SelectPublico', {campo: filtros.publicos}) %>
+		<% if (locals.usuario) { %>
+			<%- include('CN-Filtros-Select', {campo: filtros.pppOpciones, eventual: true}) %>
+		<% } %>
+
+		<!-- RCLVs - IGLESIA CATÓLICA -->
+		<%- include('CN-Filtros-Select', {campo: filtros.canons, eventual: true, color: 'cfc'}) %><!-- personajes -->
+		<%- include('CN-Filtros-Select', {campo: filtros.rolesIgl, eventual: true, color: 'cfc'}) %><!-- personajes -->
+		<%- include('CN-Filtros-Select', {campo: filtros.apMar, eventual: true, color: 'cfc'}) %><!-- personajes y hechos -->
+
+		<!-- ATRIBUTOS DE LA PELÍCULA - HECHOS REALES -->
+		<%- include('CN-Filtros-Select', {campo: filtros.bhr, eventual: true, color: 'bhr'}) %>
+
+		<!-- RCLVs - HECHOS REALES -->
+		<%- include('CN-Filtros-Select', {campo: filtros.epocasOcurrencia, eventual: true, color: 'bhr'}) %><!-- personajes y hechos -->
+		<%- include('CN-Filtros-SelectPais', {campo: filtros.paisesRclv, eventual: true, color: 'bhr'}) %><!-- personajes y hechos -->
+
+		<!-- RCLVS - OTROS -->
+		<%- include('CN-Filtros-Select', {campo: filtros.temas}) %><!-- temas -->
+
+		<!-- ATRIBUTOS DE LA PELÍCULA -->
+		<%- include('CN-Filtros-Select', {campo: filtros.epocasEstreno}) %>
+		<%- include('CN-Filtros-Select', {campo: filtros.tiposActuacion}) %>
+		<%- include('CN-Filtros-Select', {campo: filtros.miscelaneas}) %>
+
+		<!-- Palabras Clave -->
+		<div id="palabrasClave" class="pref ocultaFiltro">
+			<input type="text" name="palabrasClave" class="prefSimple" placeholder="Buscar por palabras clave">
+			<i id="palClaveIcono" class="<%= iconos.faSolid %> scale" title="Aplicar las palabras"></i>
+		</div>
+	</nav>
+</div>
+
+<!-- Muestra / Oculta filtros -->
+<div id="toggleFiltros" class="flexCol">
+	<div id="muestraFiltros" class="pointer scale">
+		Ver más filtros
+	</div>
+	<div id="ocultaFiltros" class="pointer scale ocultaFiltros">
+		Ocultar filtros sin usar
+	</div>
+</div>

@@ -1,0 +1,36 @@
+{
+	"name": "peliculas-con-valores-catolicos",
+	"description": "Recomendación de películas con valores afines a la Iglesia Católica",
+	"main": "app.js",
+	"type": "module",
+	"scripts": {
+		"start": "nodemon app.js"
+	},
+	"nodemonConfig": {
+		"watch": [
+			"./",
+			"../../9-CompArchs/"
+		],
+		"ext": "js,json",
+		"quiet": true
+	},
+	"author": "Diego Iribarren",
+	"license": "ISC",
+	"dependencies": {
+		"async": ">=2.6.4",
+		"cookie-parser": "^1.4.7",
+		"dotenv": "^17.2.3",
+		"ejs": "^5.0.1",
+		"express": "^5.1.0",
+		"express-mysql-session": "^3.0.3",
+		"express-session": "^1.18.2",
+		"method-override": "^3.0.0",
+		"mysql2": "^3.9.7",
+		"node-cron": "^4.2.1",
+		"puppeteer": "^24.31.0",
+		"sequelize": "^6.37.8"
+	},
+	"devDependencies": {
+		"nodemon": "^3.1.10"
+	}
+}

@@ -1,0 +1,24 @@
+<% const {titulo, nombre, numero} = campo %>
+<div class="inputError">
+	<label class="labelInput">
+		<%= titulo %>
+
+		<div class="relative">
+			<!-- Aviso de cambio en el data-entry -->
+			<i class="<%= iconos.faSolid %> <%= iconos.edicionCambiada %> ocultar"></i>
+
+			<input
+				type="text"
+				name="<%= nombre %>"
+				value="<%= registro[nombre] %>"
+				autofocus
+				autocomplete="off"
+				class="input <% if (numero) { %>numero<% } %>"
+				placeholder="<%- numero ? 'Sólo números' : 'Ingresá el texto' %>"
+			/>
+		</div>
+	</label>
+
+	<!-- Errores -->
+	<%- include("MN-Errores", {nombre, ocultarOK: true}) %>
+</div>

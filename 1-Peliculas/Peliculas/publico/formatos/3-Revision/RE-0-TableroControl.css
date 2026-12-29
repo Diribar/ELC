@@ -1,0 +1,48 @@
+main #cuerpoFooter #cuerpo {
+	flex-direction: column;
+	#familias {
+		display: flex; flex-grow: 1;
+		padding-block: 15px;
+		.columna {
+			.bloques {
+				&:not(:has(#grafico)) {overflow-y: hidden;}
+				&:nth-child(n+2) {margin-top: 20px;}
+				.tituloSecundario {
+					position: relative;
+					h2 {padding: 5px 15px; border-radius: 15px; text-align: center;}
+					.ayuda {left: -8px; right: auto;}
+				}
+				/* Bloques - Registros */
+				.temas {
+					padding: 0 10px; width: 385px; max-width: 100%;
+					&:not(:has(#grafico)) {overflow-y: auto; scrollbar-gutter: stable;} /* para que el ancho del scroll-bar sea parte del padding */
+					.bloqueRegs {
+						h3 {padding: 10px 0 2px; position: sticky; top: 0; background-color: var(--gris-claro);}
+						.registros a:hover p {background-color: var(--gris-intermedio)}
+					}
+				}
+			}
+		}
+		#primeraColumna .bloques .temas {max-height: calc((var(--altoCuerpoMenosTitulo) - 80px) - 26.8px);} /* 80 es el padding de familias, 26.8 es la altura del título secundario */
+		#segundaColumna .bloques .temas {
+			max-height: calc((var(--altoCuerpoMenosTitulo) - 80px - 20px) / 2 - 26.8px); /* 80 es el padding de familias, 20 es el margen entre familias, 26.8 es la altura del título */
+			&:has(#grafico) {
+				margin-top: 10px; padding: 0;
+				#cuadro {
+					border-radius: 15px;
+					&:has(a):hover {scale: 1.05}
+				}
+			}
+		}
+
+	}
+}
+
+/* Bloques - Título */
+#cuerpo:has(.revisionEnts, .mantenimiento, .revisionUs) .bloques .tituloSecundario h2 {color: var(--gris-claro);}
+#cuerpo:has(.revisionEnts) .bloques .tituloSecundario h2 {background: var(--verde-oscuro); }
+#cuerpo:has(.mantenimiento) .bloques .tituloSecundario h2 {background: var(--marron);}
+#cuerpo:has(.revisionUs) .bloques .tituloSecundario h2 {background: var(--gris-oscuro);}
+
+/* Particulares */
+#linksPends {position: absolute; right: 10px; top: 50%; translate: 0 -50%; color: var(--gris-claro);}

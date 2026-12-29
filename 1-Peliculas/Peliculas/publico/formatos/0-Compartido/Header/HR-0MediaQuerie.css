@@ -1,0 +1,35 @@
+/* Siempre */
+#tituloHeader {
+	@media (width >  550px) {#subtitulo {display: none;}}
+	@media (width <= 550px) {#titulo span {display: none;}}
+}
+
+/* Laptop */
+@media (orientation: landscape) and (width > 1200px) {header #mostrarMenuMobile {display: none;}}
+
+/* Parado */
+@media (orientation: portrait) or (width <= 1200px) {
+    header {
+        .ocultarEnMobile, .ocultoMobileParado {display: none !important;}
+        #menuMobile {
+            div.soloParado {display: flex;}
+            hr.soloParado {display: block;}
+        }
+        #izquierda, #derecha {margin: 0;}
+        #tituloHeader {left: calc((100% - (46px + 62px)) / 2 + 46px);} /* 46 y 62 son los anchos de los botones en los lados del header, respectivamente. */
+        #busquedaRapida {
+            position: absolute; margin: 0; width: 100%; top: 13px;
+            display: flex; flex-direction: column; align-items: center;
+            .menuForm {
+                translate: 0; right: auto; top: auto;
+                display: flex; flex-direction: column; align-items: center;
+                max-width: 100vw;
+            }
+        }
+        #iconoUsuario #imagenUsuario {height: 2.75rem; width: 2.75rem;}
+        #menuUsuario .menuOpcion {height: 28px;}
+    }
+}
+@media (orientation: portrait) and (width <= 450px) {
+    header #tituloHeader #titulo {font-size: 2.3rem;}
+}

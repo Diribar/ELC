@@ -1,0 +1,13 @@
+<section class="labelInput flexRow">
+	<div class="inputError">
+		<input name="email" value="<%= dataEntry.email %>" type="text" class="input" autofocus placeholder="Ingresá tu dirección de Correo Electrónico">
+		<%- include("MN-Errores", {nombre: "email", ocultarOK: true}) %>
+	</div>
+</section>
+
+
+<!-- Política para el uso de la información privada -->
+<ul id="politicaInfo" type="disc">
+	<li>No compartimos los mails fuera de nuestro entorno.</li>
+	<li>No enviamos mensajes comerciales a nuestros usuarios.</li>
+</ul>

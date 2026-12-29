@@ -1,0 +1,18 @@
+<!-- Aprobar y Rechazar -->
+<div class="flexCol">
+	<div class="campoTitulo"><%= campo.titulo %>:</div>
+	<div class="infoMostrar flexRow">
+		<div class="edic aprobar pointer" title='Aprobar'><%= campo.mostrarEdic %></div>
+		<div class="orig rechazar muestraMotivos pointer" title='Rechazar'><%= campo.mostrarOrig %></div>
+	</div>
+</div>
+
+<!-- Motivo -->
+<select name="motivo_id" class="motivosRechazo ocultar">
+	<option value="">Elejí un motivo</option>
+	<% motivos = campo.campoInput ? motivos : motivos.filter(n => n.rev_edicion) // si no es un input, quita esos motivos %>
+	<% for (motivo of motivos) { %>
+		<option value="<%= motivo.id %>" <% if (motivos.length==1) { %>selected<% } %>><%= motivo.descripcion %></option>
+	<% } %>
+</select>
+

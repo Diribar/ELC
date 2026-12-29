@@ -1,0 +1,39 @@
+/* Formatos */
+html {font-size: 14px;} /* debe estar en 'html', porque es de donde donde toma referencia el 'rem' */
+
+/* Otras variables */
+body {
+	/* Ancho */
+	--anchoImgDer: 32vw;
+	--anchoCuerpo: calc(100vw - var(--anchoImgDer));
+	/* Alto */
+	--altoHeader: clamp(52px, calc(var(--alturaViewPort) * 0.08), 60px);
+	--altoMain: calc(var(--alturaViewPort) - var(--altoHeader));
+	--altoCuerpo: calc(var(--altoMain) - var(--altoFooter));
+	--altoTituloPrincipal: 37px;
+	--altoCuerpoMenosTitulo: calc(var(--altoCuerpo) - var(--altoTituloPrincipal));
+
+	/* Desplazamiento horizontal */
+	--altoBoton: 200px;
+	--anchoBoton: 290px;
+
+	/* Otros */
+	--datosBreves: 220px;
+}
+
+/* Formatos */
+body {
+	background: url("/imgsComp/9-Varios/Color-de-fondo.jpg"); background-size: cover; background-attachment: fixed;
+	height: var(--alturaViewPort); width: 100vw;
+	color: var(--azul-oscuro);
+	line-height: inherit;
+}
+body, * {margin: 0px; padding: 0; box-sizing: border-box;}
+body * {
+	color: inherit;
+	&:focus {outline-color: black;}
+}
+
+/* Font-family */
+body * {font-family: inherit;}
+body, .ayudaMensForm, .mensajeError {font-family: 'Calibri', 'Trebuchet MS', 'sans-serif';}

@@ -1,0 +1,13 @@
+<div id="<%= id %>" class="flexRowAlign<%- segunGenero ? ' segunGenero_id' : '' %>">
+	<select name="<%= nombre %>" class="input">
+		<option value="" <% if (!dataEntry[nombre]) { %>selected<% } %>><%= titulo %></option>
+		<% if (!segunGenero || dataEntry.genero_id) for (const opcion of opciones) if (!segunGenero || opcion[dataEntry.genero_id]) { %>
+			<option
+				value="<%= opcion.id %>"
+				<% if (dataEntry[nombre] == opcion.id) { %>selected<% } %>
+			>
+				<%= opcion[segunGenero ? dataEntry.genero_id : "nombre"] %>
+			</option>
+		<% } %>
+	</select>
+</div>

@@ -1,0 +1,59 @@
+<div id="menuMobile" class="clickVista menuForm menuFondo ocultar">
+	<!-- Búsqueda rápida -->
+	<div class="menuOpcion mmBR soloParado">
+		<i class="<%= iconos.faSolid %> icono fa-magnifying-glass mmBR"></i>
+		<span class="mmBR">Búsqueda rápida</span>
+	</div>
+	<hr class="soloParado" />
+
+	<% if (locals.tema != "consultas") { %>
+		<a href="/" class="menuOpcion">
+			<i class="<%= iconos.faSolid %> icono <%= iconos.inicio %>"></i>
+			<span>Inicio</span>
+		</a>
+		<hr />
+	<% } %>
+
+	<% if (locals.tema != "institucional") { %>
+		<a href="/institucional/bienvenida" class="menuOpcion">
+			<i class="<%= iconos.faSolid %> icono <%= iconos.instituc %>"></i>
+			<span>Institucional</span>
+		</a>
+		<hr />
+	<% } %>
+
+	<% if (locals.usuario && usuario.rol.revisorEnts) { %>
+		<% if (locals.tema != "infoDeGestion") { %>
+			<a href="/movimientos-del-dia" class="menuOpcion">
+				<i class="<%= iconos.faSolid %> icono <%= iconos.detalle %>"></i>
+				<span>Movimientos del día</span>
+			</a>
+			<hr />
+		<% } %>
+
+		<!-- Select Gráficos -->
+		<div class="flexRow menuOpcion mmSG">
+			<label for="selectGraficos" class="mmSG">
+				<i class="<%= iconos.faSolid %> <%= iconos.graficos %> icono"></i>
+			</label>
+			<select
+				id="selectGraficos"
+				class="mmSG"
+				onchange="location = this.value; document.querySelector('#menuMobile').classList.add('ocultar');"
+			>
+				<option id="graficos" selected class="ocultar">Gráficos</option>
+				<% for (const codigo in graficos) { %>
+				<option value="/graficos/<%= graficos[codigo].url %>"><%= graficos[codigo].titulo %></option>
+				<% } %>
+			</select>
+		</div>
+		<hr />
+
+		<% if (locals.tema != "revisionEnts") { %>
+			<a href="/revision/tablero" class="menuOpcion">
+				<i class="<%= iconos.faSolid %> icono <%= iconos.revision %>"></i>
+				<span>Tablero de Revisión</span>
+			</a>
+		<% } %>
+	<% } %>
+</div>

@@ -1,0 +1,37 @@
+<% if (locals.cartelGenerico || locals.cartelRechazo) { %>
+	<!-- Timer contador -->
+	<%- include('MN-Timer') %>
+<% } %>
+
+<!-- Título principal -->
+<div id="tituloPrincipal">
+	<h1 id="titulo"><%= locals.tituloVista || titulo %></h1>
+	<% if (codigo == "mirarLink") { %>
+		<h2 id="secundario">
+			Gentileza de
+			<img src="/imgsPropio/3-LogosLinks/<%= link.prov.avatar %>" alt="<%= link.prov.nombre %>" title="<%= link.prov.nombre %>">
+		</h2>
+	<% } %>
+
+	<% if (codigo == "detalle") { %>
+		<div id="iconosDelTitulo">
+			<% if (locals.ayudasTitulo) { %>
+				<%- include("MN-Ayuda", {ayudaClass: "compFm", [typeof ayudasTitulo == "string" ? "mensaje" : "mensajes"]: ayudasTitulo}) %>
+			<% } %>
+			<!-- Compartir la vista -->
+			<%- include("FM-Compartir", {mostrarLeyenda: "Enlace copiado", clase: "compFm"}) %>
+			<% if (tema == "rclvCrud" && hayProdsFueraCons) { %>
+				<!-- Ocultar / Mostrar resultados -->
+				<div id="consultas" class="relative compFm">
+					<div id="iconoOcultarMostrar" class="iconosAzules scale pointer">
+						<i class="<%= iconos.faSolid %> <%= iconos.xMark %>" title="Quita los filtros"></i>
+						<i class="<%= iconos.faSolid %> fa-rotate-right ocultar" title="Aplica los filtros"></i>
+					</div>
+					<p class="mostrarLeyenda ocultar">Quita los filtros</p>
+				</div>
+			<% } %>
+		</div>
+	<% } else if (locals.ayudasTitulo && ayudasTitulo.length) { %>
+		<%- include("MN-Ayuda", {ayudaClass: "compFm absolute",[typeof ayudasTitulo == "string" ? "mensaje" : "mensajes"]: ayudasTitulo}) %>
+	<% } %>
+</div>

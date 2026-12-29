@@ -1,0 +1,50 @@
+<section id="encabezado">
+	<!-- El id debe ser 'tituloPrincipal' por formato compartido -->
+	<div id="tituloPrincipal">
+		<div id="layoutCheckbox" class="flexRowAlign">
+			<!-- Layout -->
+			<select name="layout_id" class="prefSimple" required>
+				<option value="" selected>Buscando el layout...</option>
+				<optgroup label="Películas x 20">
+					<% for (const layout of cnLayouts.filter(n => n.grupoSelect == "prods x 20")) { %>
+						<% if (!layout.loginNeces || locals.usuario) { %>
+							<option value="<%= layout.id %>"><%= layout.nombre %></option>
+						<% } %>
+					<% } %>
+				</optgroup>
+				<optgroup label="Películas todas">
+					<% for (const layout of cnLayouts.filter(n => n.grupoSelect == "sin límite")) { %>
+						<% if (!layout.loginNeces || locals.usuario) { %>
+							<option value="<%= layout.id %>"><%= layout.nombre %></option>
+						<% } %>
+					<% } %>
+				</optgroup>
+			</select>
+
+			<!-- Religiones -->
+			<div id="religiones" class="checkbox flexRow">
+				<% for (const religion of religiones) { %>
+					<label class="flexRowAlign">
+						<input type="checkbox" name="religion" value="<%= religion.id %>" title="<%= religion.nombre %>">
+						<div><b><%= religion.breve %></b></div>
+					</label>
+				<% } %>
+				<p class="mostrarLeyenda"></p>
+			</div>
+		</div>
+		<div id="iconosDelTitulo" class="flexRow">
+			<%- include("CN-Encabezado_ayuda", {ayudaClass: "compCons", ayudas}) %>
+
+			<!-- Compartir las preferencias -->
+			 <%- include("FM-Compartir", {mostrarLeyenda: "Consulta copiada"}) %>
+
+			<!-- Mostrar filtros -->
+			<div id="toggleFiltrosGlobal" class="iconosAzules scale pointer">
+				<i class="<%= iconos.faSolid %> fa-chevron-right"></i>
+			</div>
+		</div>
+	</div>
+
+	<!-- Contador -->
+	<button id="contadorDeProds" type="text">...</button>
+</section>

@@ -1,0 +1,94 @@
+"use strict";
+
+import {pathToFileURL} from "url";
+const usAutorizFA = await importCjs(carpRaiz, "middlewares/porUsuario/usAutorizFA.js");
+const prodAgregar = await importCjs(carpRaiz, "middlewares/porRegistro/prodAgregar.js");
+const prodYaEnBD = await importCjs(carpRaiz, "middlewares/porRegistro/prodYaEnBD.js");
+const agregarUrlEnBd = await importCjs(carpRaiz, "middlewares/porRegistro/urlAgregarProd.js");
+
+// Variables
+const router = express.Router();
+import API from "./PA-ControlAPI.js";
+import vista from "./PA-ControlVista.js";
+
+// Middlewares
+const m = {
+	// Específicos de usuarios
+	usAltaTerm: (await importCjs(carpCompUs.mdw, "usAltaTerm.js")),
+	usAptoInput: (await importCjs(carpCompUs.mdw, "usAptoInput.js")),
+	usPenalizaciones: (await importCjs(carpCompUs.mdw, "usPenalizaciones.js")),
+	usAutorizFA,
+
+	// Específicos del registro
+	prodAgregar,
+	prodYaEnBD,
+
+	// Otros
+	agregarUrlEnBd,
+	multer: (await import(pathToFileURL(rutaNombreMulter).href)).default,
+};
+
+// Middlewares - Consolidados
+m.usuario = [m.usAltaTerm, m.usPenalizaciones, m.usAptoInput];
+m.producto = [m.prodAgregar, m.agregarUrlEnBd];
+const mdwsComb = [...m.usuario, ...m.producto];
+
+// APIs - Validaciones
+router.get("/api/pa-valida-pc", API.validacs.palabrasClave);
+router.get("/api/pa-valida-ds", API.validacs.desambiguar);
+router.get("/api/pa-valida-dd", API.validacs.datosDuros);
+router.get("/api/pa-valida-da", API.validacs.datosAdics);
+router.get("/api/pa-valida-fa", API.validacs.copiarFA);
+
+// APIs - Palabras clave
+router.get("/api/pa-busca-info-de-session-pc", API.buscaInfoDeSession_pc);
+
+// APIs - Palabras clave y Desambiguar
+router.get("/api/pa-busca-los-productos", API.pcHallazgos.buscaProds);
+router.get("/api/pa-reemplaza-las-peliculas-por-su-coleccion", API.pcHallazgos.reemplPeliPorColec);
+router.get("/api/pa-organiza-la-info", API.pcHallazgos.organizaLaInfo);
+router.get("/api/pa-agrega-hallazgos-de-IM-y-FA", API.pcHallazgos.agregaHallazgosDeIMFA);
+router.get("/api/pa-obtiene-el-mensaje", API.pcHallazgos.obtieneElMensaje);
+
+// APIs - Desambiguar
+router.get("/api/pa-busca-info-de-session-ds", API.desamb.buscaInfoDeSession);
+router.get("/api/pa-actualiza-datos-originales-del-producto", API.desamb.actualizaDatosOrigs);
+router.get("/api/pa-crea-session-im", API.desamb.creaSessionIm);
+
+// APIs - IM
+router.get("/api/pa-session-im", API.im.session);
+router.get("/api/pa-obtiene-colecciones", API.im.colecciones);
+router.get("/api/pa-obtiene-caps-de-la-temp", API.im.capsTemp);
+router.get("/api/pa-obtiene-cant-de-temps", API.im.cantTemps);
+
+// APIs - Varias
+router.get("/api/pa-obtiene-fa-id", API.obtieneFA_id); // fa
+router.get("/api/pa-averigua-si-fa-ya-existe-en-bd", API.averiguaSiYaExisteEnBd); // fa
+router.get("/api/pa-guarda-datos-adicionales/", API.guardaDatosAdics); // datos adicionales
+
+// Vistas - Data entry
+router.get("/agregar-pc", mdwsComb, vista.palabrasClave.form);
+router.post("/agregar-pc", m.prodAgregar, vista.palabrasClave.guardar);
+router.get("/agregar-ds", mdwsComb, vista.desambiguar);
+
+// Vistas - Comienzo de "prodYaEnBD"
+router.get("/agregar-dd", mdwsComb, m.prodYaEnBD, m.agregarUrlEnBd, vista.datosDuros.form);
+router.post("/agregar-dd", m.prodAgregar, m.prodYaEnBD, m.multer.single("avatar"), vista.datosDuros.guardar);
+router.get("/agregar-da", mdwsComb, m.prodYaEnBD, m.agregarUrlEnBd, vista.datosAdics.form);
+router.post("/agregar-da", m.prodAgregar, m.prodYaEnBD, vista.datosAdics.guardar);
+router.get("/agregar-cn", mdwsComb, m.prodYaEnBD, m.agregarUrlEnBd, vista.confirma.form);
+router.post("/agregar-cn", m.prodAgregar, m.prodYaEnBD, vista.confirma.guardar);
+
+// Vistas - Fin de "prodYaEnBD"
+router.get("/agregar-tr", vista.terminaste);
+
+// Vistas - Ingreso Manual
+router.get("/agregar-im", mdwsComb, vista.IM.form);
+router.post("/agregar-im", m.prodAgregar, vista.IM.guardar);
+
+// Vistas - Ingreso FA
+router.get("/agregar-fa", mdwsComb, m.usAutorizFA, m.agregarUrlEnBd, vista.FA.form);
+router.post("/agregar-fa", m.prodAgregar, m.usAutorizFA, vista.FA.guardar);
+
+// Fin
+export default router;

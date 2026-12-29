@@ -1,0 +1,47 @@
+#dataEntry {
+	display: flex; flex-direction: column;
+	/* Cuerpo del formulario */
+	#datos {
+		display: flex; flex-direction: column;
+		margin-top: 10px;
+		.labelInput, #paises_id {
+			display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+			margin-top: 2px; margin-bottom: 2px;
+		}
+		.labelInput {
+			label {margin-right: 10px;}
+
+			/* Campos estándar */
+			.inputError {
+				input.input, select[name="idiomaOriginal_id"], textarea {width: 200px;}
+				input.input, textarea {padding: 0px 5px;}
+				select[name="idiomaOriginal_id"]:has(option[value=""]:checked) {color: var(--gris-oscuro);}
+				.numero {width: 90px !important; text-align: right;}
+				input.input.angosto {width: 90px;}
+				textarea {padding: 0px 5px; resize: vertical; max-height: 45px; min-height: 18px;}
+			}
+		}
+
+		/* País */
+		#paises_id {
+			height: 19px;
+			.inputError {
+				width: 200px;
+				input, select {position: absolute; top:0; transform: translateY(-50%); height: 18px;}
+				select {width: 100%; padding: 0;}
+				#mostrarPaises {width: 180px; border-top-right-radius: 0; border-bottom-right-radius: 0; padding: 0 5px;}
+			}
+		}
+	}
+
+	/* Iconos */
+	#sectorIconos .iconos {
+		margin-top: 20px; display: flex; flex-direction: row;
+		button {background: transparent; border: none; padding: 0; border-radius: 50%;}
+	}
+}
+
+#imgDerecha {
+	position: relative;
+	.agregados:has(a[href=""]) {display: none;} /* Si el href no tiene url, lo oculta */
+}

@@ -1,0 +1,22 @@
+@media (orientation: landscape) and (width >= 1250px) {
+	main #familias {
+		flex-direction: row; justify-content: space-around; margin-block: 25px;
+		.columna .bloques {
+			max-width: 30vw;
+			&:nth-child(n+2) {margin-top: 20px;}
+		}
+	}
+}
+
+@media (orientation: portrait) {
+	main #familias {
+		position: absolute; left: 50%; top: calc(var(--altoTituloPrincipal) + var(--altoCuerpoMenosTitulo) / 2); translate: -50% -50%;
+		flex-direction: column; align-items: center;
+		max-width: 90vw; max-height: calc(var(--altoCuerpoMenosTitulo) - 30px); /* 30px es por estética, para dejar un poco de margen */
+		background-color: var(--gris-claro); border-radius: 15px;
+		overflow-y: auto; scrollbar-gutter: stable; /* para que el ancho del scroll-bar sea parte del padding */
+		.columna {width: 90%;}
+		#primeraColumna .bloques:nth-child(n+2), #segundaColumna .bloques {margin-top: 15px;}
+	}
+
+}

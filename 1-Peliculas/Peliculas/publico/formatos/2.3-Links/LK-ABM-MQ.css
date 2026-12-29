@@ -1,0 +1,8 @@
+@media (orientation: landscape) and (width > 1250px) {
+	form table tbody {padding-block: 15px;}
+}
+
+@media (orientation: portrait) {
+	.ocultarMobile {display: none;}
+	form table {background-color: var(--gris-claro);}
+}

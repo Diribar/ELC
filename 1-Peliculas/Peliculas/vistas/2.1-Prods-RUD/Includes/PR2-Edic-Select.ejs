@@ -1,0 +1,24 @@
+<% const campo = camposDA.find(n => n.nombre == nombre) %>
+<% const {titulo, valores, angosto} = campo %>
+<div class="inputError">
+	<label class="labelInput">
+		<%= titulo %>
+
+		<div class="relative">
+			<!-- Aviso de cambio en el data-entry -->
+			<i class="<%= iconos.faSolid %> <%= iconos.edicionCambiada %> ocultar"></i>
+
+			<select name="<%= nombre %>" class="input<%= angosto ? ' angosto ' : '' %>">
+				<option value="" <% if (!registro[nombre]) { %>selected<% } %>>Elejí<% if (!angosto) { %> una opción<% } %></option>
+				<% for (const valor of valores) { %>
+					<option value="<%= valor.id %>" <% if (registro[nombre] == valor.id) { %>selected<% } %>>
+						<%= valor.nombre %>
+					</option>
+				<% } %>
+			</select>
+		</div>
+	</label>
+
+	<!-- Errores -->
+	<%- include("MN-Errores", {nombre, ocultarOK: true}) %>
+</div>

@@ -1,0 +1,44 @@
+/* Datos Largos */
+#datos {
+	--anchoRecuadro: 675px;
+
+	/* Informacion */
+	#contenido #informacion {
+		overflow-y: auto;
+		@media (orientation: landscape) {max-height: calc(var(--alturaViewPort) * 0.4);}
+		@media (orientation: portrait) {max-height: calc(var(--alturaViewPort) * 0.35);}
+		/* Oculta la 'side-bar' */
+		/* #contenido #informacion::-webkit-scrollbar {display: none; Safari and Chrome} */
+		/* #contenido #informacion {-ms-overflow-style: none; Internet Explorer 10+scrollbar-width: none; Firefox} */
+
+		/* Ingresos y Reemplazos */
+		h2 {margin-top: 15px; font-variant: small-caps}
+		p {line-height: 1;}
+		.campoTitulo {font-weight: bold; color: var(--gris-oscuro); vertical-align: baseline; padding-top: 2px;}
+		.infoMostrar {
+			.orig, .edic {padding: 2px 4px; border-radius: 5px; width: fit-content; font-style: italic;}
+			.edic {background: var(--verde-oscuro); color: white;}
+			.fa-circle-xmark.rechazar, .muestraMotivos {margin-left: 5px;}
+		}
+
+		/* Ingresos */
+		#ingrs {
+			margin-top: 5px;
+			tr:nth-of-type(even) {background: var(--amarillo-claro);}
+			tr #cartelRechazo select {background: inherit;}
+			.aprobar {margin-left: 5px; }
+		}
+
+		/* Reemplazos */
+		#reemps {
+			.fa-trash-can {color: var(--rojo-oscuro);}
+			.infoMostrar .orig {background: var(--rojo-oscuro); color: white;}
+			.infoMostrar.ocultar {display: block;}
+			#cartelRechazo {position: static; translate: 0 0; padding: 0; width: fit-content; background: transparent}
+			#cartelRechazo select {margin: 0;}
+		}
+	}
+
+	/* Datos Breves */
+	#datosBreves {min-width: 210px;}
+}

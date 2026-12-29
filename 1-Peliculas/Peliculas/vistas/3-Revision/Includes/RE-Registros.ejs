@@ -1,0 +1,27 @@
+<% if (regs && regs.length) { %>
+	<div class="bloqueRegs">
+		<h3 id="<%= (familias + "_" + titulo).replace(/[-\s]/g, "") %>" class="pointer">
+			<%= titulo %>
+			(<%= regs.length %>)
+			<% if (locals.icono) { %><i class="<%= iconos.faSolid %> <%= icono %>"></i><% } %>
+		</h3>
+		<div class="registros<%- !mostrar || !mostrar[titulo.replace(/[-\s]/g, "")] ? ' ocultar' : '' %>">
+			<% for (const reg of regs) { %>
+				<%
+					// Variables para construir la URL
+					const EDIC_ID = reg.edicId ? ('&edicId=' + reg.edicId) : '';
+					const ORIGEN = locals.origen ? ('&origen=' + origen) : '';
+					const GRUPO = locals.grupo ? ('&grupo=' + locals.grupo) : '';
+					const corresponde_id = reg.entidad != "colecciones" || locals.grupo == "inactivo" || locals.origen == "TE" || !locals.campo;
+					const entidad = corresponde_id ? reg.entidad : "capitulos";
+					const entAnt = !url.startsWith(rv) ? entidad : '';
+					const entPost = url.startsWith(rv) ? ('/' + entidad) : ""; // si es rv, se agrega la entidad
+				%>
+
+				<a href="<%='/' + entAnt + url + entPost + '/?id=' + (corresponde_id ? reg.id : reg.csl[campo]) + EDIC_ID + ORIGEN + GRUPO %>">
+					<p><%= reg.fechaRefTexto %> - <%= reg.abrev %> - <%= reg.nombre || "Link" %></p>
+				</a>
+			<% } %>
+		</div>
+	</div>
+<% } %>

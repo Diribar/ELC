@@ -1,0 +1,39 @@
+#cuerpo form {
+	input:not(:placeholder-shown), select:not(:has(option:checked[value=""])) {background: var(--gris-claro);}
+	select {
+		text-align-last: center;
+		appearance: none;
+		optgroup {text-align: left;}
+	}
+
+	/* Imagen */
+	#contenedorImagen {
+		label.labelImg {
+			cursor: pointer;
+			img {border-radius: 15px; max-width: 200px; max-height: 150px;}
+		}
+		&:has(label#preview img[src]:not([src=""])) label#imgEstandar {display: none;}
+
+	}
+
+	/* Sector Íconos */
+	#sectorIconos {margin-top: 20px;}
+}
+
+
+/* Media Query - Ancho */
+@media (width <= calc(470px + 0.67 * (100vh - 60px))) {#imgDerecha img {display: none;}}
+@media (width > calc(470px + 0.67 * (100vh - 60px))) {#imgDerecha img {max-width: calc(0.7 * var(--altoMain));}} /* 470px es el ancho del form, 0.67 es el aspectRatio de la imagen, 60px es el alto del header */
+@media (width <= 450px) {
+	#cuerpo form {
+		min-width: min-content; max-width: 85vw;
+		.labelInput {justify-content: center;}
+		label {display: none;}
+	}
+}
+
+/* Media Query - Alto */
+@media (height <= 560px) {
+	form h1 {margin: 0;}
+	form .iconos {margin-bottom: 0;}
+}

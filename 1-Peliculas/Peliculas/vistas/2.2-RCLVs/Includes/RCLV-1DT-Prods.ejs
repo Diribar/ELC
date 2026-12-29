@@ -1,0 +1,41 @@
+<% for (const prod of prodsDelRclv) { %>
+	<li class="prodsNuevos<% if (prod.fueraDeConsulta) { %> fueraDeConsulta ocultar<% } %>">
+		<a href="<%= '/' + prod.entidad + '/detalle/p/?id=' + prod.id %>">
+			<!-- Info a mostrar -->
+			<button type="text" class="prod flexRow <%= prod.religion_id && prod.religion_id.toLowerCase() %>" autofocus>
+				<img class="imagenChica"
+					src="<%= prod.avatar %>"
+					alt="<%= prod.nombreOriginal %>"
+					title="<%= prod.nombreOriginal %>"
+					style="view-transition-name: <%= prod.entidad + prod.id %>"
+				>
+				<div class="infoPeli flexCol">
+					<p class="nombreCastellano interlineadoChico"><%= prod.nombreCastellano || prod.nombreOriginal %></p>
+					<div class="inferior">
+						<p class="anoEstreno interlineadoChico"><%= prod.anoEstreno + " - " + prod.entidadNombre %></p>
+						<% if (prod.direccion) { %>
+							<p class="interlineadoChico">Dirección: <%= prod.direccion %></p>
+						<% } %>
+						<div class="flexRowAlign interlineadoChico">
+							<% if (usuario) { %>
+								<div class="ppp flexRowAlign relative">
+									<i class="scale <%= prod.ppp.icono %>" tabindex="-1" title="<%= prod.ppp.nombre %>"></i>
+									<p class="texto absolute ocultar"><%= prod.ppp.nombre %></p>
+								</div>
+							<% } %>
+							<% if (prod.linksGral == conLinks) { %>
+								<i class="prodConLink <%= iconos.faSolid %> <%= iconos.link %>" title="Con link"></i>
+							<% } %>
+							<% if (prod.crueldad) { %>
+								<i class="crueldad <%= iconos.faSolid %> fa-circle-exclamation" title="Crueldad sensible y explícita"></i>
+							<% } %>
+							<% if (prod.calificacion) { %>
+								<p class="calificacion" title="Calificación"><%= prod.calificacion %>%</p>
+							<% } %>
+						</div>
+					</div>
+				</div>
+			</button>
+		</a>
+	</li>
+<% } %>

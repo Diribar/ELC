@@ -1,0 +1,12 @@
+@media (orientation: landscape) {
+	#datos {margin: 15px 70px; }
+}
+
+@media (orientation: portrait) {
+	body {
+		--anchoImgDer: 100vw;
+		main #cuerpoFooterImgDer {max-width: none;}
+
+	}
+
+}

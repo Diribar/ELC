@@ -1,0 +1,8 @@
+#cartelRechazo {
+	background: var(--rojo-claro); border: var(--rojo-oscuro) 5px solid; box-shadow: 0px 0px 10px rgb(100 100 100);
+	padding: 30px 40px; text-align: center; border-radius: 20px;
+	h2 {color: var(--rojo-oscuro); margin-bottom: 10px;}
+	p {color: var(--rojo-oscuro); font-size: 1.2rem; font-style: italic;}
+	select {margin: 20px 0; border-radius: 10px; padding: 0 5px;}
+	.iconos i.rechazar {color: var(--rojo-oscuro);}
+}

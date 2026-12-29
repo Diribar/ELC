@@ -1,0 +1,28 @@
+<% const campo = camposDA.find(n => n.nombre == nombre) %>
+<% const {titulo, valores} = campo %>
+<section class="inputError">
+	<label class="labelInput">
+		<%= titulo %>
+
+		<div class="relative">
+			<!-- Aviso de cambio en el data-entry -->
+			<i class="<%= iconos.faSolid %> <%= iconos.edicionCambiada %> ocultar"></i>
+
+			<select name="<%= nombre %>" class="input rclv">
+				<% for (const grupo of grupos) { %>
+					<% if (grupo.valores.length) { %>
+						<optgroup label="<%= grupo.label %>" class="<%= grupo.clase %>">
+							<% for (const valor of grupo.valores) { %>
+								<option value="<%= valor.id %>" class="rclv <%= valor.clase %>" <% if (registro[nombre] == valor.id) { %>selected<% } %>><%= valor.nombre %></option>
+							<% } %>
+						</optgroup>
+					<% } %>
+				<% } %>
+			</select>
+		</div>
+	</label>
+
+	<!-- Link a Relación con la vida -->
+	<i id="alta" class="<%= iconos.faSolid %> <%= iconos.agregar %> linkRclv <%= nombre %>" title='Agregar "<%= titulo.toLowerCase() %>"' tabindex="-1"></i>
+	<i id="edicion" class="<%= iconos.faSolid %> fa-square-pen linkRclv ocultar <%= nombre %>" title='Editar "<%= titulo.toLowerCase() %>"' tabindex="-1"></i>
+</section>

@@ -1,0 +1,69 @@
+<!-- CuerpoFooter e Imagen Derecha -->
+<form method="POST" enctype = "multipart/form-data" id="cuerpoFooterImgDer">
+	<!-- Cuerpo y Footer -->
+	<div id="cuerpoFooter">
+		<!-- Cuerpo -->
+		<div id="cuerpo">
+			<%- include("PA9-TituloPrincipal") %>
+			<div id="dataEntry" data-entidad="<%= entidad %>">
+				<!-- Título y Ayuda -->
+				<div id="tituloSecundario">
+					<h2>Paso 3 de 5: Datos a completar</h2>
+					<%- include("MN-Ayuda", {mensajes: ["Los links arriba de la imagen son para conseguir la información que no disponemos.", "Si no conseguís algún dato, podés poner <em>Desconocido</em>."]}) %>
+				</div>
+
+				<!-- Datos -->
+				<div id="datos">
+					<!-- Primeros campos -->
+					<% for (const registro of camposInput1) { %><%- include("PA3-DD1-Input", {registro, nombre: registro.nombre}) %><% } %>
+					<!-- País -->
+					<%- include("PA3-DD2-Pais") %>
+					<!-- Idioma original -->
+					<%- include("PA3-DD3-Idioma", {idioma_id: idiomaOriginal_id}) %>
+					<!-- Siguientes campos -->
+					<% for (const registro of camposInput2) { %><%- include("PA3-DD1-Input", {registro, nombre: registro.nombre}) %><% } %>
+					<!--Sinopsis-->
+					<%- include("PA3-DD4-Sinopsis") %>
+				</div>
+
+				<!-- Iconos -->
+				<div id="sectorIconos">
+					<div class="iconos">
+						<a href="/producto/<%= origen %>" tabindex="-1" title="Volver al paso anterior">
+							<i class="<%= iconos.faSolid %> <%= iconos.izquierda %>"></i>
+						</a>
+						<i id="submit" class="<%= iconos.faSolid %> <%= iconos.check %> <%- errores.hay ? 'inactivo' : '' %>" title="Avanzar" tabindex="0" autofocus></i>
+					</div>
+					<%- include("Iconos-4LogosPortales") %>
+				</div>
+			</div>
+		</div>
+		<%- include('CMP-4Footer') %>
+	</div>
+	<div id="imgDerecha" class="inputError">
+		<!-- Input de avatar nuevo -->
+		<% if (avatar) { %>
+			<img src="<%= imgDerPers %>">
+		<% } else { %>
+			<!-- Imagen -->
+			<label for="inputImagen">
+				<img src="<%= imgDerPers %>" class="imgAvatar edicN">
+			</label>
+			<input id="inputImagen" name="avatar" type="file" accept="image/*" class="input ocultar">
+
+			<!-- Errores -->
+			<div class="ayudaErrores absoluteCentro">
+				<%- include("MN-Ayuda", {mensajes: ["Haciendo <em>click</em> en la imagen podés reemplazarla.", "Podés elegir una imagen de internet sin descargarla en tu equipo, ingresando su dirección web.", "La extensión de la imagen debe ser <em><b>JPG</b></em>, <em><b>JPEG</b></em> o <em><b>PNG</b></em>."]}) %>
+				<%- include("MN-Errores", {nombre: "avatar", ocultarOK: true}) %>
+			</div>
+
+			<!-- Links a sitios externos para buscar imágenes alternativas -->
+			<div class="agregados scaleChildren">
+				<% const nombre = nombreCastellano || nombreOriginal || "" %>
+				<a href="<%- nombre ? (buscaImgsGoogle.pre + nombre + buscaImgsGoogle.post) : '' %>" target="_blank" data-pre="<%= buscaImgsGoogle.pre %>" data-post="<%= buscaImgsGoogle.post %>">
+					<img src="/imgsPropio/2-LogosInfo/BD-Google.jpg" title="Buscar en Google" class="scale">
+				</a>
+			</div>
+		<% } %>
+	</div>
+</form>

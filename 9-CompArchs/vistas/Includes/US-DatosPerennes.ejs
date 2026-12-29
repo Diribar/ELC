@@ -1,0 +1,59 @@
+<% if (codigo == "perennes" || locals.validaDatosPeren) { %>
+	<section id="informacion">
+		<!-- Nombre y Apellido -->
+		<div class="filas">
+			<!--Nombre y Apellido-->
+			<% for (const perenne of perennes) { %>
+				<div class="inputError">
+					<input
+						id="<%= perenne.entidad %>"
+						name="<%= perenne.entidad %>"
+						value="<%= dataEntry[perenne.entidad] %>"
+						placeholder="<%= perenne.placeholder %>"
+						autocomplete="off" class="input" type="text"
+					>
+					<%- include("MN-Ayuda", {mensaje: ayuda}) %>
+					<%- include("MN-Errores", {nombre: perenne.entidad, ocultarOK: true}) %>
+				</div>
+			<% } %>
+		</div>
+
+		<!-- Nacimiento - Fecha y País -->
+		<div class="filas">
+			<!--Fecha de Nacimiento-->
+			<div class="inputError">
+				<input id="fechaNacim" type="date" name="fechaNacim" class="input" value="<%= dataEntry.fechaNacim %>">
+				<%- include("MN-Ayuda", {mensaje: "Fecha de Nacimiento"}) %>
+				<%- include("MN-Errores", {nombre: "fechaNacim", ocultarOK: true}) %>
+			</div>
+
+			<!--País de nacimiento-->
+			<div class="inputError">
+				<select id="paisNacim_id" name="paisNacim_id" class="input">
+					<option value="" <% if (dataEntry.paisNacim_id=="") { %>selected<% } %>>País de nacimiento</option>
+					<optgroup label="América (habla hispana)">
+						<% for (const pais of hablaHispana.filter(n => n.continente == "América")) { %>
+							<option value="<%= pais.id %>" <% if (dataEntry.paisNacim_id == pais.id) { %>selected <% } %>><%= pais.nombre %></option>
+						<% } %>
+					</optgroup>
+					<optgroup label="Europa/África (habla hispana)">
+						<% for (const pais of hablaHispana.filter(n => n.continente != "América")) { %>
+							<option value="<%= pais.id %>" <% if (dataEntry.paisNacim_id == pais.id) { %>selected <% } %>>
+								<%= pais.nombre %>
+							</option>
+						<% } %>
+					</optgroup>
+					<optgroup label="Países de habla no hispana">
+						<% for (const pais of hablaNoHispana) { %>
+							<option value="<%= pais.id %>" <% if (dataEntry.paisNacim_id == pais.id) { %>selected <% } %>>
+								<%= pais.nombre %>
+							</option>
+						<% } %>
+					</optgroup>
+				</select>
+				<%- include("MN-Ayuda", {mensaje: ayuda}) %>
+				<%- include("MN-Errores", {nombre: "paisNacim_id", ocultarOK: true}) %>
+			</div>
+		</div>
+	</section>
+<% } %>

@@ -1,0 +1,1 @@
+Rutina semanal para eliminar valor hoyEstamos y leyNombre, si fecha == 400

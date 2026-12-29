@@ -1,0 +1,14 @@
+#listado li button {
+	&.cfc {
+		background: var(--amarillo-claro);
+		&:hover {background: var(--amarillo-oscuro);}
+	}
+	&.mp {
+		background: var(--celeste-oscuro);
+		&:hover {background: var(--azul-oscuro); color: var(--celeste-oscuro);}
+	}
+	&.vpc {
+		background: var(--verde-claro);
+		&:hover {background: var(--verde-oscuro); color: var(--gris-claro);}
+	}
+}

@@ -1,0 +1,44 @@
+<!-- En qué consiste -->
+<div class="bloque">
+	<h2>En qué consiste este sitio</h2>
+	<ul type="disc">
+		<li>
+			Somos <b>facilitadores</b> entre quienes <em>ofrecen</em> una película y quienes quieren <em>verla</em>.
+			<ul>
+				<li><u>Orientamos</u> al usuario sobre qué película ver.</li>
+				<li><u>Vinculamos</u> con los sitios donde se pueden ver.</li>
+			</ul>
+		</li>
+	</ul>
+</div>
+<div class="bloque">
+	<h2>Nuestro Perfil de Películas</h2>
+	<ul type="disc">
+		<li>
+			Películas con valores <b>católicos</b>, incluyendo aquellas no identificadas con nuestra Iglesia,
+			siguiendo el criterio establecido en el Concilio Vaticano II.
+			<%- include("IN2-PerfilPelis-Label", {texto: "Detalle"}) %>
+			<ul class="textoOculto">
+				<li>No rechaza nada de lo que en [otras] religiones haya de santo y verdadero.<sup><b>(1)</b></sup></li>
+				<li>Considera con sincero respeto [...] aquellos preceptos y doctrinas que, aunque difieran en muchos puntos de lo que [la Iglesia] sostiene [, a] veces reflejan un destello de aquella Verdad que ilumina a todos los hombres.<sup><b>(1)</b></sup></li>
+				<li>Exhorta a que sus hijos reconozcan, guarden y promuevan aquellos bienes espirituales y morales [...] que en ellos existen [...].<sup><b>(2)</b></sup></li>
+				<li class="sinDot">
+					Documentos citados:
+					<ol>
+						<li>Declaración <b>Nostra Aetate</b> (<em>En nuestro tiempo</em>) sobre la relación de la Iglesia con las religiones no cristianas, n. 2.</li>
+						<li>Constitución pastoral <b>Gaudium et Spes</b> (<em>Gozo y esperanza</em>) sobre la Iglesia en el mundo actual, n. 92.</li>
+					</ol>
+				</li>
+			</ul>
+		</li>
+		<li>
+			Excluimos aquellas que distorsionen la tradición de nuestra Iglesia, o que tengan desvíos indeseados.
+			<%- include("IN2-PerfilPelis-Label", {texto: "Ejemplos"}) %>
+			<ul class="textoOculto">
+				<% for (const motivo of motivosBlandos) { %>
+				<li><%= motivo %>.</li>
+				<% } %>
+			</ul>
+		</li>
+	</ul>
+</div>

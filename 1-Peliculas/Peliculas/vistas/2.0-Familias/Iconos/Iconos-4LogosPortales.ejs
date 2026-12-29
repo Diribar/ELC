@@ -1,0 +1,16 @@
+<% if (locals.datosProvs) { %>
+	<!-- Logo de Portales de información de Películas -->
+	<style>
+		#logoPortales a.logos {
+			&.true img {border: 3px solid var(--verde-oscuro)}
+			img {width: 27px; height: 27px; object-fit: contain; border-radius: 5px;}
+		}
+	</style>
+	<nav id="logoPortales" class="iconos">
+		<% for (const datosProv of datosProvs) { %>
+			<a class="logos" href="//<%= datosProv.href %>" target="_blank" tabindex="-1">
+				<img src="/imgsPropio/2-LogosInfo/BD-<%= datosProv.src %>.jpg" title="<%= datosProv.title %>">
+			</a>
+		<% } %>
+	</nav>
+<% } %>

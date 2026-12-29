@@ -1,0 +1,46 @@
+<section id="historial">
+	<% if (codigo == "unificaStatus") { %>
+		<!-- Alineado con el status de la entidad -->
+		<form action="<%= originalUrl.replace("?", "con-entidad/?") %>" method="post" id="alineadoConEntidad" class="titulos">
+			<button type="submit">
+				<h3>Status del Registro</h3>
+			</button>
+			<button type="button" class="<%= registro.statusRegistro.codigo %>">
+				<%= registro.statusRegistro.nombre %>
+			</button>
+			<div><%= registro.fecha %></div>
+		</form>
+	<% } %>
+
+	<!-- Alineado con el historial de status -->
+	<% if (codigo == "unificaStatus") { %>
+		<form action="<%= originalUrl.replace("?", "con-historial/?") %>" method="post" id="alineadoConHistorial" class="titulos">
+			<button type="submit">
+				<h3>Historial de Status</h3>
+			</button>
+		</form>
+	<% } else { %>
+		<div class="titulos">
+			<h3>Historial de Status</h3>
+		</div>
+	<% } %>
+	<table>
+		<tbody>
+			<% for (const reg of historialStatus) { %>
+				<tr>
+					<td>
+						<button type="button" class="<%= reg.statusCodigo %>">
+							<%= reg.statusNombre %>
+						</button>
+					</td>
+					<td class="fechaComentario">
+						<div class="flexRowAlign">
+							<%= reg.fecha %><%= reg.comentario && (' - ' + reg.comentario) %>
+						</div>
+					</td>
+				</tr>
+			<% } %>
+		</tbody>
+	</table>
+</section>
+<% if (["inactivar", "rechazar", "recuperar"].includes(codigo)) { %><%- include("FM-PR-Comentario") %><% } %>

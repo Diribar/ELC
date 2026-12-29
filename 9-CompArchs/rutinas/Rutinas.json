@@ -1,0 +1,15 @@
+{
+	"FechaUTC": "Mar. 29/dic",
+	"HoraUTC": "16:55",
+	"FechaSemUTC": "Lun. 28/dic",
+	"HoraSemUTC": "0:00",
+	"semanaUTC": 52,
+	"ImagenesDerecha": {
+		"27-dic-26": {"leyenda": "Hoy recordamos a la Sagrada Familia, santa", "entidad": "personajes", "id": 6},
+		"28-dic-26": {"leyenda": "Estamos en época de Navidad", "entidad": "epocasDelAno", "id": 26},
+		"29-dic-26": {"leyenda": "Hoy recordamos a santo Tomas Becket", "entidad": "personajes", "id": 101},
+		"30-dic-26": {"leyenda": "Estamos en época de Navidad", "entidad": "epocasDelAno", "id": 26},
+		"31-dic-26": {"leyenda": "Estamos en época de Navidad", "entidad": "epocasDelAno", "id": 26}
+	},
+	"q": {}
+}
