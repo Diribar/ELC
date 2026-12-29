@@ -1,0 +1,11 @@
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^peliculas\.elc\.lat$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\.peliculas\.elc\.lat$ [NC]
+RewriteRule ^(.*)$ https://peliculasconvalorescatolicos.com/$1 [R=301,L]
+
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^peliculas\.evangelicemoslacultura\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^www\.peliculas\.evangelicemoslacultura\.com$ [NC]
+RewriteRule ^(.*)$ https://peliculasconvalorescatolicos.com/$1 [R=301,L]

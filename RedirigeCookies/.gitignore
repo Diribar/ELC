@@ -1,0 +1,5 @@
+baseDatos/varios/*.sql
+node_modules
+*.zip
+*.pem
+API-keys.js

@@ -1,0 +1,13 @@
+{
+	"main": "app.js",
+	"scripts": {
+		"start": "nodemon -e js app.js"
+	},
+	"keywords": [],
+	"author": "Diego Iribarren",
+	"license": "ISC",
+	"dependencies": {
+		"cookie-parser": "^1.4.7",
+		"express": "^5.2.1"
+	}
+}
